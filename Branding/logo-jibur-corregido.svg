@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Jibur</title>
+<defs>
+<clipPath id="arriba"><path d="M303.5,350 Q290,382 315.5,413.5 L360,458 H600 V50 H603.5 Z"/></clipPath>
+<clipPath id="abajo"><path d="M303.5,350 Q290,382 315.5,413.5 L360,458 L450,380 H800 V800 H150 V403.5 H250 Z"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="#080f25"/>
+<path clip-path="url(#arriba)" fill="none" stroke="#05bfd3" stroke-width="40" d="M330,456.5 L305.1,431.6 A39,39 0 0 1 305.1,376.4 L402.9,278.6 A39,39 0 0 1 458.1,278.6 L511.5,332"/><g transform="rotate(180 511.25 404)"><path clip-path="url(#arriba)" fill="none" stroke="#05bfd3" stroke-width="40" d="M330,456.5 L305.1,431.6 A39,39 0 0 1 305.1,376.4 L402.9,278.6 A39,39 0 0 1 458.1,278.6 L511.5,332"/></g><path clip-path="url(#abajo)" fill="none" stroke="#ff5b27" stroke-width="40" d="M350,331.5 L305.1,376.4 A39,39 0 0 0 305.1,431.6 L402.9,529.4 A39,39 0 0 0 458.1,529.4 L570.5,417"/><path fill="#ff5b27" stroke="#ff5b27" stroke-width="5" stroke-linejoin="round" d="M556.5,403 L540,384 L623,364 L603.5,447 L584.5,431 Z"/><g transform="rotate(180 511.25 404)"><path clip-path="url(#abajo)" fill="none" stroke="#ff5b27" stroke-width="40" d="M350,331.5 L305.1,376.4 A39,39 0 0 0 305.1,431.6 L402.9,529.4 A39,39 0 0 0 458.1,529.4 L570.5,417"/><path fill="#ff5b27" stroke="#ff5b27" stroke-width="5" stroke-linejoin="round" d="M556.5,403 L540,384 L623,364 L603.5,447 L584.5,431 Z"/></g>
+<g fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+<path d="M339,650 V732 C339,756 328,764 310,764"/><path d="M386,650 V726"/>
+<path d="M434,609 V726"/><circle cx="474" cy="688" r="40"/>
+<path d="M556,650 V695 A33,33 0 0 0 622,695 V650 M622,695 V726"/>
+<path d="M669,726 V650 M669,686 C669,662 683,650 705,650"/></g>
+<g fill="#ffffff"><circle cx="339" cy="611" r="13"/><circle cx="386" cy="611" r="13"/></g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="231.25 124.0 560 560">
+<defs>
+<clipPath id="arriba"><path d="M303.5,350 Q290,382 315.5,413.5 L360,458 H600 V50 H603.5 Z"/></clipPath>
+<clipPath id="abajo"><path d="M303.5,350 Q290,382 315.5,413.5 L360,458 L450,380 H800 V800 H150 V403.5 H250 Z"/></clipPath>
+</defs>
+<rect x="231.25" y="124.0" width="560" height="560" rx="112.0" fill="#080f25"/>
+<path clip-path="url(#arriba)" fill="none" stroke="#05bfd3" stroke-width="40" d="M330,456.5 L305.1,431.6 A39,39 0 0 1 305.1,376.4 L402.9,278.6 A39,39 0 0 1 458.1,278.6 L511.5,332"/><g transform="rotate(180 511.25 404)"><path clip-path="url(#arriba)" fill="none" stroke="#05bfd3" stroke-width="40" d="M330,456.5 L305.1,431.6 A39,39 0 0 1 305.1,376.4 L402.9,278.6 A39,39 0 0 1 458.1,278.6 L511.5,332"/></g><path clip-path="url(#abajo)" fill="none" stroke="#ff5b27" stroke-width="40" d="M350,331.5 L305.1,376.4 A39,39 0 0 0 305.1,431.6 L402.9,529.4 A39,39 0 0 0 458.1,529.4 L570.5,417"/><path fill="#ff5b27" stroke="#ff5b27" stroke-width="5" stroke-linejoin="round" d="M556.5,403 L540,384 L623,364 L603.5,447 L584.5,431 Z"/><g transform="rotate(180 511.25 404)"><path clip-path="url(#abajo)" fill="none" stroke="#ff5b27" stroke-width="40" d="M350,331.5 L305.1,376.4 A39,39 0 0 0 305.1,431.6 L402.9,529.4 A39,39 0 0 0 458.1,529.4 L570.5,417"/><path fill="#ff5b27" stroke="#ff5b27" stroke-width="5" stroke-linejoin="round" d="M556.5,403 L540,384 L623,364 L603.5,447 L584.5,431 Z"/></g>
+</svg>
