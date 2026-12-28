@@ -107,7 +107,7 @@ También puedes escribir la dirección del otro equipo en lugar de su número:
 | Ctrl+Alt+Inicio | Ir a la barra de la sesión |
 | Ctrl+Alt+Fin | Ctrl+Alt+Supr en el otro equipo (necesita el servicio) |
 
-- **Ver** cambia el tamaño, la calidad y la fluidez.
+- **Imagen** cambia el tamaño, la calidad, la fluidez y la resolución del otro equipo, que vuelve a la suya al cerrar la sesión.
 - **Acciones** tiene Ctrl+Alt+Supr, el administrador de tareas, el bloqueo y las opciones del teclado.
 - **Archivos** abre la misma ventana de copia, sin cerrar la pantalla.
 - El texto y las imágenes que copies en un equipo se pegan en el otro. Los archivos no: para eso está la ventana de archivos.

@@ -41,6 +41,30 @@ namespace Jibur.Pruebas
             return true;
         }
 
+        // Cambiar la resolucion del otro equipo, con una pantalla de mentira: no se toca la de este.
+        static void Resizing()
+        {
+            var asked = new List<System.Drawing.Size>();
+            Native.Resolution.TestModes = new List<System.Drawing.Size> { new System.Drawing.Size(1920, 1080), new System.Drawing.Size(1280, 720) };
+            Native.Resolution.TestChange = s => { lock (asked) asked.Add(s); };
+            try
+            {
+                using (HostServer host = NewHost("resolucion", null))
+                {
+                    using (var v = new View("127.0.0.1:" + host.Port, host.TemporaryPassword, null))
+                    {
+                        PruebaRed.Check("llegan sus resoluciones", v.WaitActive(8000) && Until(5000, () => v.Client.Modes.Count == 2));
+                        v.Client.SetResolution(1280, 720);
+                        PruebaRed.Check("cambia a la pedida", Until(3000, () => { lock (asked) return asked.Count == 1 && asked[0].Width == 1280; }));
+                        v.Client.SetResolution(800, 600); Thread.Sleep(500);
+                        PruebaRed.Check("no admite una que no ofrece", asked.Count == 1);
+                    }
+                    PruebaRed.Check("al cerrar la sesión la restaura", Until(5000, () => { lock (asked) return asked.Count == 2 && asked[1].IsEmpty; }));
+                }
+            }
+            finally { Native.Resolution.TestModes = null; Native.Resolution.TestChange = null; }
+        }
+
         public static void Prepare()
         {
             Folder = Path.Combine(Path.GetTempPath(), "JiburPruebas-" + System.Diagnostics.Process.GetCurrentProcess().Id);
@@ -535,6 +559,7 @@ namespace Jibur.Pruebas
                 switch (what)
                 {
                     case "basica": Basic(); break;
+                    case "resolucion": Resizing(); break;
                     case "acceso": Access(); break;
                     case "reaccion": Reaction(); break;
                     case "real": Real(); break;

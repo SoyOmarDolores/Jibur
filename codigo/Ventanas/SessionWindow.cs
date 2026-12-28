@@ -181,6 +181,26 @@ namespace Jibur.UI
             m.Items.Add(new Separator());
             m.Items.Add(Heading(L.T("Velocidad máxima de cuadros", "Maximum frame rate")));
             foreach (int f in new[] { 30, 60, 120 }) { int n = f; m.Items.Add(Choice(f + L.T(" cuadros por segundo", " frames per second"), options.Fps == f, delegate { options.Fps = n; SendOptions(); })); }
+            if (client != null && client.CanControl && client.Modes.Count > 0)
+            {
+                m.Items.Add(new Separator());
+                string now = client.CurrentMode.Width + " × " + client.CurrentMode.Height;
+                // En otro menú, que se abre cuando este termina de cerrarse: la lista es larga.
+                m.Items.Add(Ui.Item(L.T("Resolución del otro equipo: ", "Their resolution: ") + now + "…", "\uE7F4", delegate { this.Post(delegate { Open(ResolutionMenu(), Btn("View")); }); }));
+            }
+            return m;
+        }
+
+        internal ContextMenu ResolutionMenu()
+        {
+            var m = new ContextMenu();
+            m.Items.Add(Ui.Item(L.T("Restaurar la suya", "Restore theirs"), "\uE777", delegate { client.SetResolution(0, 0); }));
+            m.Items.Add(new Separator());
+            foreach (System.Drawing.Size size in client.Modes.Take(14))
+            {
+                System.Drawing.Size z = size;
+                m.Items.Add(Choice(z.Width + " × " + z.Height, z == client.CurrentMode, delegate { client.SetResolution(z.Width, z.Height); }));
+            }
             return m;
         }
 

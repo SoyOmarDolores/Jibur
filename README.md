@@ -19,6 +19,7 @@ App gratuita para controlar otro PC y copiar archivos entre equipos Windows, con
 **Control remoto**
 - Ver y manejar otro PC, con audio y portapapeles compartido.
 - Pantalla completa, cambio de monitor y ajuste de calidad y fluidez.
+- Cambiar la resolución de la otra PC mientras la ayudas; al cerrar la sesión vuelve a la suya (desde la 1.1, en los dos equipos).
 
 **Archivos**
 - Copiar archivos y carpetas en los dos sentidos, también sin abrir la pantalla del otro.

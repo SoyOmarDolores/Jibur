@@ -18,6 +18,7 @@ namespace Jibur.Net
         public const byte Pong = 9;         // reloj del visor, reloj del equipo
         public const byte Audio = 10;       // formato, datos
         public const byte Monitors = 11;    // lista de pantallas
+        public const byte Modes = 12;       // resoluciones de la pantalla vista (desde la 1.1; un visor anterior lo ignora)
 
         // Visor -> equipo controlado
         // Nombre del visor, lo que quiere (1 H.264, 2 HEVC, 4 solo archivos), opciones y, si solo quiere archivos, 8 bytes que
@@ -34,6 +35,7 @@ namespace Jibur.Net
         public const byte ReleaseKeys = 73;
         public const byte Command = 74;     // HostCommand
         public const byte Ping = 75;        // reloj del visor, ultimo retardo medido (-1 si no hay)
+        public const byte Resolution = 76;  // ancho y alto para la pantalla vista (0, 0 = la suya); un equipo anterior lo ignora
 
         // En los dos sentidos
         public const byte Clipboard = 100;

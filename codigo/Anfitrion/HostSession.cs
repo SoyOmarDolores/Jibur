@@ -102,6 +102,7 @@ namespace Jibur.Host
                 case Msg.Text: foreach (char c in r.Str(256)) input.Char(c); break;
                 case Msg.ReleaseKeys: input.ReleaseAll(); break;
                 case Msg.Command: Run((HostCommand)r.U8()); break;
+                case Msg.Resolution: { int w = r.U16(), ht = r.U16(); if (screen != null) screen.Resize(w, ht); break; }
             }
         }
 

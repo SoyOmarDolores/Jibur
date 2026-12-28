@@ -46,7 +46,10 @@ namespace Jibur.Host
         int bitrate, sentShape = -1, sentX, sentY;
         bool sentVisible, cursorSent;
         HostStatus status = HostStatus.Normal;
-        string sentMonitors = "";
+        string sentMonitors = "", sentModes = "";
+        volatile string device = ""; // la pantalla que se ve
+        readonly HashSet<string> resized = new HashSet<string>(); // las que hay que devolver a su resolucion
+        volatile bool reopen;
         double bytesPerTile = 1500, nextExactAt, nextBitrateAt, nextReachAt;
         int errors, stuckProgress;
         double stuck, stuckAt;
@@ -66,6 +69,33 @@ namespace Jibur.Host
         public void Start() { thread = Util.Start(L.T("Monitor", "Screen"), ThreadPriority.AboveNormal, Run); }
 
         public void Update(ViewOptions o) { options = o; optionsSerial++; link.Wake(); }
+
+        /// <summary>El visor pide otra resolucion para la pantalla que ve; con 0 x 0, la que tenia.</summary>
+        public void Resize(int width, int height)
+        {
+            string d = device;
+            lock (resized)
+            {
+                if (stopping || d == "") return;
+                if (width == 0) { if (resized.Remove(d)) Resolution.Restore(d); }
+                else if (Resolution.Change(d, new System.Drawing.Size(width, height))) resized.Add(d);
+                else return;
+            }
+            reopen = true; optionsSerial++; link.Wake(); // se captura de nuevo, con el tamaño nuevo
+        }
+
+        // Las resoluciones que admite la pantalla vista, y la que tiene puesta.
+        void SendModes(int width, int height)
+        {
+            var modes = Resolution.Modes(device);
+            string key = device + width + "x" + height + string.Join("|", modes);
+            if (key == sentModes || modes.Count == 0) return;
+            sentModes = key;
+            var p = Packet.Create(Msg.Modes);
+            p.U16(width).U16(height).U8(modes.Count);
+            foreach (var m in modes) p.U16(m.Width).U16(m.Height);
+            channel.Send(Lane.Control, p);
+        }
         /// <summary>El visor se ha quedado sin imagen, o sin poder seguir el video.</summary>
         public void NeedKey() { viewerLost = true; link.Wake(); }
         public void Acked(uint s, double held) { link.Acked(s, held); }
@@ -118,6 +148,7 @@ namespace Jibur.Host
                 capture = TestSource(gpu);
                 var only = new ScreenInfo(); only.Width = capture.Width; only.Height = capture.Height; only.Primary = true;
                 SendMonitors(new[] { only }, 0);
+                if (Resolution.TestModes != null) { device = "prueba"; SendModes(only.Width, only.Height); }
             }
             else
             {
@@ -130,6 +161,7 @@ namespace Jibur.Host
                 var infos = new List<ScreenInfo>();
                 foreach (MonitorInfo m in list) { var s = new ScreenInfo(); s.Width = m.Bounds.Width; s.Height = m.Bounds.Height; s.Primary = m.Primary; infos.Add(s); }
                 SendMonitors(infos, index);
+                device = list[index].Device; SendModes(list[index].Bounds.Width, list[index].Bounds.Height);
                 Action<RECT> h = ScreenChanged;
                 if (h != null) h(list[index].Bounds);
             }
@@ -224,6 +256,7 @@ namespace Jibur.Host
                     serial = optionsSerial;
                     quality.Mode = options.Quality;
                     if (options.Monitor != monitor && TestSource == null) return;
+                    if (reopen) { reopen = false; return; } // ha cambiado la resolucion: la captura GDI no lo nota sola
                 }
                 double now = Clock.Ms;
                 if (errors > 0 && now - begun > 3000) { errors = 0; if (status == HostStatus.Trouble) SetStatus(HostStatus.Normal); }
@@ -496,7 +529,12 @@ namespace Jibur.Host
 
         public void Dispose()
         {
-            stopping = true;
+            lock (resized)
+            {
+                stopping = true;
+                foreach (string d in resized) Resolution.Restore(d);
+                resized.Clear();
+            }
             link.Wake();
             if (thread != null && Thread.CurrentThread != thread) thread.Join(4000);
         }

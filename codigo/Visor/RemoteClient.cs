@@ -60,6 +60,9 @@ namespace Jibur.Viewer
         public bool Relayed { get; private set; }
         public List<ScreenInfo> Screens { get; private set; }
         public int CurrentScreen { get; private set; }
+        /// <summary>Resoluciones que admite la pantalla que se ve; vacía si el otro equipo no permite cambiarla.</summary>
+        public List<System.Drawing.Size> Modes = new List<System.Drawing.Size>();
+        public System.Drawing.Size CurrentMode { get; private set; }
         public HostStatus Status { get; private set; }
         /// <summary>Lo que ha dicho el otro equipo al cambiar de estado; casi siempre, nada.</summary>
         public string StatusText { get; private set; }
@@ -363,6 +366,12 @@ namespace Jibur.Viewer
                 case Msg.FileReply: case Msg.FileData: Files.Handle(p); break;
                 case Msg.Welcome: OnWelcome(HostInfo.Read(p.Read())); break;
                 case Msg.Monitors: { int current; Screens = ScreenInfo.ReadList(p.Read(), out current); CurrentScreen = current; Raise(); break; }
+                case Msg.Modes:
+                {
+                    Reader r = p.Read(); var current = new System.Drawing.Size(r.U16(), r.U16()); var list = new List<System.Drawing.Size>();
+                    for (int n = r.U8(); n > 0; n--) list.Add(new System.Drawing.Size(r.U16(), r.U16()));
+                    CurrentMode = current; Modes = list; Raise(); break;
+                }
                 case Msg.Status:
                 {
                     Reader r = p.Read(); var s = (HostStatus)r.U8();
@@ -444,6 +453,8 @@ namespace Jibur.Viewer
         public void Text(string s) { if (CanControl) Post(Packet.Create(Msg.Text, 64).Str(s)); }
         public void ReleaseKeys() { if (CanControl) Post(Packet.Create(Msg.ReleaseKeys, 8)); }
         public void Command(HostCommand c) { if (CanControl) Post(Packet.Create(Msg.Command, 8).U8((int)c)); }
+
+        public void SetResolution(int width, int height) { if (Phase == Phase.Active && Host != null && (Host.Permissions & Allow.Control) != 0) Post(Packet.Create(Msg.Resolution, 16).U16(width).U16(height)); }
 
         public void SetOptions(ViewOptions o)
         {
