@@ -6,6 +6,8 @@
 
 <p align="center"><a href="https://github.com/SoyOmarDolores/Jibur/raw/main/publicado/Jibur.exe"><strong>⬇ Descargar para Windows</strong></a></p>
 
+<p align="center">Versión <!--version-->1.1<!--/version--></p>
+
 # Jibur
 
 App gratuita para controlar otro PC y copiar archivos entre equipos Windows, con un número y una clave. Es portable: un solo archivo que se abre sin instalar. Disponible en español e inglés.

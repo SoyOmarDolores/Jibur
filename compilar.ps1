@@ -33,6 +33,11 @@ if (-not $SoloPruebas) {
     Invoke-Csc ($op + $fuentes)
     # Jibur compara su versión con la de este archivo en GitHub: si allí hay una mayor, avisa.
     if (-not $Salida) { [IO.File]::WriteAllText("$raiz\version.txt", ((Get-Item "$dist\Jibur.exe").VersionInfo.FileVersion -replace '^(\d+\.\d+).*', '$1')) }
+    if (-not $Salida) {
+        $readme = "$raiz\README.md"
+        $texto = [IO.File]::ReadAllText($readme) -replace '(?<=<!--version-->)[^<]*', [IO.File]::ReadAllText("$raiz\version.txt")
+        [IO.File]::WriteAllText($readme, $texto)
+    }
     '{0}  {1:N0} KB' -f "$dist\Jibur.exe", ((Get-Item "$dist\Jibur.exe").Length / 1KB)
 }
 if ($Pruebas -or $SoloPruebas) {
