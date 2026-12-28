@@ -1,90 +1,92 @@
+<p align="center">
+  <img src="Branding/logo-jibur-corregido.svg" alt="Jibur" width="300">
+</p>
+
+<p align="center">Escritorio remoto gratis para la comunidad.</p>
+
+<p align="center"><a href="https://github.com/SoyOmarDolores/Jibur/raw/main/publicado/Jibur.exe"><strong>⬇ Descargar para Windows</strong></a></p>
+
 # Jibur
 
-**Autor:** Omar Dolores · [omardolores.com](https://omardolores.com)
+App gratuita para controlar otro PC y copiar archivos entre equipos Windows, con un número y una clave. Es portable: un solo archivo que se abre sin instalar. Disponible en español e inglés.
 
-Controla un PC desde Windows con el número del equipo y una contraseña. Entre equipos Windows también puedes copiar archivos. El programa de PC ocupa 0,9 MB y funciona sin instalación.
+![Ventana principal de Jibur](capturas/principal.png)
 
-**[Jibur para Windows](https://github.com/SoyOmarDolores/Jibur/raw/main/publicado/Jibur.exe)** · [Guía de Windows](LEEME.md)
+*Los nombres, números y claves de la imagen son de ejemplo.*
 
-## Jibur para Windows
+## Funciones
 
-![Ventana principal, con el número y la contraseña de este equipo y la lista de los demás](capturas/principal.png)
+**Control remoto**
+- Ver y manejar otro PC, con audio y portapapeles compartido.
+- Pantalla completa, cambio de monitor y ajuste de calidad y fluidez.
 
-*Los nombres, los números y la contraseña de la imagen son de ejemplo.*
+**Archivos**
+- Copiar archivos y carpetas en los dos sentidos, también sin abrir la pantalla del otro.
+- Si la conexión se corta, la copia continúa donde quedó.
 
-### Qué hace
+**Conexión**
+- Con el número de 9 cifras, en la misma red o por Internet.
+- Para las redes que no permitan la conexión directa: Tailscale o un servidor propio.
 
-- Ver y manejar otro PC, con sonido y portapapeles compartido.
-- Copiar archivos y carpetas en los dos sentidos, también sin abrir la pantalla. Si se corta, la copia sigue donde estaba.
-- Conectar por el número en la misma red y desde otra, sin configurar nada.
-- En las redes que no lo permitan, conectar con Tailscale o con un servidor tuyo.
-- Entrar sin nadie delante, con una contraseña permanente y un servicio de Windows opcional.
+**Acceso sin nadie delante**
+- Clave fija y servicio de Windows opcional.
 
-### Instalación
-
-Hace falta Windows 11 de 64 bits. En Windows 10 debería funcionar, pero no está comprobado.
+## Descargar y abrir en Windows
 
 1. Descarga [Jibur.exe](https://github.com/SoyOmarDolores/Jibur/raw/main/publicado/Jibur.exe) en los dos equipos y guárdalo en una carpeta fija.
-2. Ábrelo. No está firmado, así que Windows puede avisar la primera vez. Pulsa **Más información** y, en la ventana que sale después, **Ejecutar de todas formas**:
+2. Ábrelo. No hay que instalar nada.
+3. Si Windows pregunta por el cortafuegos, permite el acceso.
 
-   <img src="capturas/aviso-1.png" width="48%" alt="Aviso «Windows protegió su PC»: pulsa Más información"> <img src="capturas/aviso-2.png" width="48%" alt="El mismo aviso con la aplicación Jibur.exe: pulsa Ejecutar de todas formas">
+> **Aviso:** el programa no tiene firma digital. Windows puede advertir de "editor desconocido" la primera vez; pulsa **Más información** y **Ejecutar de todas formas** solo si lo descargaste desde este repositorio. Con **Smart App Control** activado puede quedar bloqueado. No recomendamos desactivar protecciones de tu equipo solo para usarlo.
 
-3. En el equipo al que quieres entrar, permite el acceso si Windows pregunta por el cortafuegos.
+Requiere Windows de 64 bits. Probado en Windows 11.
 
-Usa la misma versión en los dos equipos.
+## Cómo se usa
 
-## Uso
+1. Abre Jibur en los dos equipos, con la misma versión.
+2. En el equipo que recibe ayuda, mira **Mi número Jibur** y la **clave de un solo uso**.
+3. En el tuyo, escribe ese número, pulsa **Conectar** y pon la clave.
 
-### Conectar
+Para entrar cuando no haya nadie delante, abre en ese equipo **Ajustes → Quién entra a tu PC**, crea una clave fija e instala el servicio.
 
-1. En el otro equipo, mira su **número** y su **contraseña temporal**.
-2. En el tuyo, escribe el número, pulsa **Conectar** y pon la contraseña.
+El idioma se cambia en **Ajustes → Aplicación**. Más detalles en la [guía completa](LEEME.md).
 
-Es igual si los dos están en la misma red o en redes distintas. La próxima vez lo tendrás en **Tus equipos**. Durante la sesión, Ctrl+Alt+Intro pone la pantalla completa.
+## Actualizaciones
 
-### Copiar archivos
-
-Escribe el número y pulsa **Archivos**, o pulsa la carpeta en la tarjeta del equipo. A la izquierda está tu equipo y a la derecha el otro: selecciona lo que quieras y pulsa la flecha, o arrástralo.
-
-![Ventana para copiar archivos entre los dos equipos](capturas/archivos.webp)
-
-### Entrar cuando no hay nadie delante
-
-En el equipo al que quieres entrar, abre **Ajustes → Acceso a este equipo**, pon una contraseña permanente e instala el servicio. Ahí también decides qué puede hacer quien se conecte.
-
-![Ajustes de acceso a este equipo](capturas/ajustes.png)
-
-### Si desde otra red no conecta
-
-Fuera de tu red, los equipos se localizan en la red pública de BitTorrent y se conectan directamente entre ellos. No todas las redes lo permiten. Para esas hay otras dos maneras en **Ajustes → Por Internet**, que se activan igual en los dos equipos:
-
-| Manera | Cuándo conviene |
-|---|---|
-| **Con Tailscale** | Conecta casi siempre. Hay que iniciar sesión con la misma cuenta en los dos, pero no instalar nada más |
-| **Con un servidor tuyo** | Uno de tus PC, o un Linux con [rele.py](servidor/rele.py) |
-
-Los pasos de cada una están en la [guía](LEEME.md#entrar-desde-internet).
+Cuando hay una versión nueva, Jibur muestra un aviso con el botón **Descargar**. Cierra el programa y sustituye el archivo.
 
 ## Seguridad
 
-- La contraseña no viaja por la red (SRP-6a) y todo va cifrado (AES-256-GCM).
-- Tras varios fallos seguidos hay que esperar para volver a probar.
-- Quien sepa tu número puede llegar desde Internet hasta la petición de contraseña. Si pones una permanente, que sea larga.
-- Mientras Jibur está abierto, la dirección de Internet del equipo se ve en la red pública de BitTorrent; su número y su nombre, no. Viene así de fábrica. Se apaga en **Ajustes → Por Internet**, por ejemplo si en tu trabajo no se permite BitTorrent.
-- Nadie ha auditado el código y no hay segundo factor.
+- La clave no viaja por la red (SRP-6a) y todo va cifrado (AES-256-GCM).
+- Tras varios intentos fallidos hay que esperar para volver a probar.
+- Comparte tu número y tu clave solo con personas de confianza.
+- Mientras Jibur está abierto, la IP pública del equipo se ve en la red pública de BitTorrent (no su número ni su nombre). Se desactiva en **Ajustes → Conexión por Internet**.
+- El código no ha sido auditado y no hay segundo factor.
 
-## Estado
+## Compilar desde el código
 
-Funciona entre dos PC en la misma red, y entre redes distintas ha conectado directamente por IPv6. Por IPv4 solo está probada con routers simulados, y la parte de Tailscale, contra su programa oficial en un solo PC, pero todavía no con una cuenta real. El resto está en [Límites](LEEME.md#límites), y los problemas habituales, en [Si algo falla](LEEME.md#si-algo-falla).
-
-## Compilar
-
-Se compila con el compilador de C# que ya trae Windows:
+No hace falta instalar nada: se usa el compilador de C# que trae Windows.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\compilar.ps1
 ```
 
+Genera `publicado\Jibur.exe`.
+
+## Estructura del proyecto
+
+- `codigo/`: la aplicación (`Ventanas/`, `Conexion/`, `Anfitrion/`, `Visor/`, `Imagen/`, `Sonido/`)
+- `servidor/`: servidor propio opcional para Linux
+- `verificacion/`: pruebas automáticas
+- `publicado/`: el programa compilado
+- `Branding/`: logo e icono
+
+## Autor
+
+Creado por **Omar Dolores** · [omardolores.com](https://omardolores.com) · [@SoyOmarDolores](https://github.com/SoyOmarDolores)
+
 ## Licencia
 
-[MIT](LICENSE). La parte de Tailscale está escrita a partir de su código y del de WireGuard, que conservan sus [licencias](codigo/LICENCIAS.txt). Jibur no tiene relación con Tailscale Inc.
+El código de Jibur se publica bajo licencia [MIT](LICENSE). El nombre, el logo y la marca Jibur (`Branding/` y `codigo/jibur.ico`) y la foto de Omar Dolores (`codigo/autor.png`) no están cubiertos por esa licencia: todos los derechos reservados.
+
+Las partes de terceros conservan sus [licencias](codigo/LICENCIAS.txt). Jibur no tiene relación con Tailscale Inc.
