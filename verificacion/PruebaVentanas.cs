@@ -922,7 +922,7 @@ namespace Jibur.Pruebas
                 using (new FileStream(Path.Combine(trip, "Presupuesto.xlsx"), FileMode.Open, FileAccess.Read, FileShare.None))
                 {
                     Click(view.Get<Button>("Send"));
-                    Check("una carpeta con un archivo abierto en otro programa: copia lo demás y dice cuál falta", Wait(8000, () => Texts(w).Contains("Todo copiado menos «Presupuesto.xlsx»: Otro programa tiene abierto el archivo.")) && File.Exists(Path.Combine(arrived, "2.jpg")) && !File.Exists(Path.Combine(arrived, "Presupuesto.xlsx")));
+                    Check("una carpeta con un archivo abierto en otro programa: copia lo demás y dice cuál falta", Wait(8000, () => Texts(w).Contains("Se copió todo excepto «Presupuesto.xlsx»: Otro programa tiene abierto el archivo.")) && File.Exists(Path.Combine(arrived, "2.jpg")) && !File.Exists(Path.Combine(arrived, "Presupuesto.xlsx")));
                     Shot(w, "copias-incompleta"); w.Width = w.MinWidth; w.Height = w.MinHeight; Shot(w, "copias-incompleta-pequena"); w.Width = wide; w.Height = high;
                 }
                 Click(Tree(view).OfType<Button>().First(b => System.Windows.Automation.AutomationProperties.GetName(b) == "Reintentar: Viaje"));
@@ -977,7 +977,7 @@ namespace Jibur.Pruebas
             var a = new RemoteClient.Access(); a.Address = "127.0.0.1:" + shell.Access.State.Port; a.Password = shell.Access.State.Password;
             using (var c = new RemoteClient(a, new ViewOptions(), null))
             {
-                Check("cuando alguien entra aquí, la ventana dice quién y a qué", Wait(6000, () => Get<TextBlock>(m, "StateText").Text == Environment.MachineName + " está conectado ahora, solo para transferir archivos"));
+                Check("cuando alguien entra aquí, la ventana dice quién y a qué", Wait(6000, () => Get<TextBlock>(m, "StateText").Text == Environment.MachineName + " está dentro ahora, solo para transferir archivos"));
                 Shot(m, "principal-copiando");
             }
             Check("y cuando se va, deja de decirlo", Wait(4000, () => Get<TextBlock>(m, "StateText").Text.StartsWith("Preparado")));
@@ -995,7 +995,7 @@ namespace Jibur.Pruebas
                 using (var c = new RemoteClient(a, new ViewOptions(), null))
                 {
                     Window ask = null, banner = null;
-                    Check("pregunta, y dice que es para copiar archivos", Wait(6000, () => (ask = other(null)) != null) && Texts(ask).Any(t => t.EndsWith("quiere transferir archivos con este equipo")) && Texts(ask).Any(t => t.Contains("ver, copiar y borrar archivos, pero no ver tu pantalla")));
+                    Check("pregunta, y dice que es para copiar archivos", Wait(6000, () => (ask = other(null)) != null) && Texts(ask).Any(t => t.EndsWith("desea transferir archivos con este equipo")) && Texts(ask).Any(t => t.Contains("ver, copiar y eliminar archivos, pero no ver tu pantalla")));
                     if (ask == null) return;
                     Shot(ask, "permiso-archivos");
                     Click(ButtonWith(ask, "Aceptar"));
